@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Film extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'name',
@@ -22,6 +24,15 @@ class Film extends Model
         'link_video',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'duration' => 'integer',
+            'year_of_issue' => 'integer',
+            'age' => 'integer',
+        ];
+    }
+
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
@@ -30,5 +41,15 @@ class Film extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'category_films');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
     }
 }
